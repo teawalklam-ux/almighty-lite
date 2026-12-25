@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>拾光登录态同步</title>
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+        color: #17211a;
+        font:
+          13px/1.45 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+      input,
+      button {
+        font: inherit;
+      }
+      input {
+        padding: 6px 8px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        flex: 1;
+        padding: 8px 10px;
+      }
+      p {
+        color: #5c675f;
+      }
+      .error {
+        color: #9d2b2b;
+      }
+      h2 {
+        margin: 14px 0 6px;
+        font-size: 13px;
+      }
+      ul {
+        max-height: 160px;
+        margin: 0 0 8px;
+        padding-left: 18px;
+        overflow: auto;
+      }
+      li {
+        margin: 0 0 4px;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>同步到拾光</h1>
+    <label>
+      拾光地址
+      <input id="base" placeholder="http://127.0.0.1:4174" />
+    </label>
+    <label>
+      同步口令
+      <input id="token" type="password" autocomplete="off" />
+    </label>
+    <div class="row">
+      <button id="save" type="button">保存</button>
+      <button id="sync" type="button">同步当前网站</button>
+    </div>
+    <p id="status">先在拾光里生成口令。打开已登录的平台页面后再同步。</p>
+    <h2>已加载的媒体</h2>
+    <ul id="captures"></ul>
+    <div class="row">
+      <button id="send" type="button">送到拾光</button>
+      <button id="clear" type="button">清空</button>
+    </div>
+    <p>只记录浏览器已经加载的视频、音频和图片地址，不读取请求里的 Cookie。</p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "拾光登录态同步",
+  "version": "0.2.0",
+  "description": "把当前浏览器的登录态，以及已经加载的视频、音频和图片，送到局域网拾光。",
+  "action": {
+    "default_title": "同步到拾光",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["cookies", "storage", "activeTab", "webRequest"],
+  "host_permissions": [
+    "*://*.douyin.com/*",
+    "*://*.iesdouyin.com/*",
+    "*://*.xiaohongshu.com/*",
+    "*://*.xhslink.com/*",
+    "*://*.xhslink.cn/*",
+    "*://*.bilibili.com/*",
+    "*://*.b23.tv/*",
+    "*://*.kuaishou.com/*",
+    "*://*.weibo.com/*",
+    "*://*.weibo.cn/*",
+    "*://*.t.cn/*",
+    "*://*.instagram.com/*",
+    "*://*.instagr.am/*",
+    "*://*.douyinpic.com/*",
+    "*://*.douyincdn.com/*",
+    "*://*.douyinvod.com/*",
+    "*://*.snssdk.com/*",
+    "*://*.byteimg.com/*",
+    "*://*.ibytedtos.com/*",
+    "*://*.bytecdn.cn/*",
+    "*://*.bytevcloud.com/*",
+    "*://*.volcvideo.com/*",
+    "*://*.pstatp.com/*",
+    "*://*.xhscdn.com/*",
+    "*://*.bilivideo.com/*",
+    "*://*.hdslb.com/*",
+    "*://*.cdninstagram.com/*",
+    "*://*.fbcdn.net/*",
+    "*://*.yximgs.com/*",
+    "*://*.gifshow.com/*",
+    "*://*.weibocdn.com/*",
+    "*://*.sinaimg.cn/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}

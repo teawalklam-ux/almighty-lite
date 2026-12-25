@@ -1,0 +1,28 @@
+name: almighty-lite
+services:
+  almighty-lite:
+    image: ${ALMIGHTY_LITE_IMAGE:-ghcr.io/teawalklam-ux/almighty-lite:latest}
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile}
+    ports:
+      - "4174:4174"
+    extra_hosts:
+      - "nas-smb:host-gateway"
+    environment:
+      MAX_CONCURRENT_DOWNLOADS: "2"
+      MAX_FILE_SIZE: "2G"
+      FILE_TTL_MINUTES: "60"
+      NAS_SMB_HOST: nas-smb
+      NAS_SMB_SHARE: personal_folder
+    volumes:
+      - almighty-lite-data:/data
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+volumes:
+  almighty-lite-data:

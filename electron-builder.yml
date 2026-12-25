@@ -1,0 +1,51 @@
+appId: io.github.teawalklam.almighty-lite
+productName: Almighty Lite
+copyright: Copyright © 2026 teawalklam-ux and Almighty Lite contributors
+asar: true
+asarUnpack:
+  - dist/**/*
+  - api/**/*
+  - server.mjs
+  - browser-extension/**/*
+  - scripts/setup-models.mjs
+  - node_modules/**/*
+directories:
+  output: release
+  buildResources: electron
+files:
+  - electron/**/*
+  - dist/**/*
+  - api/**/*
+  - server.mjs
+  - browser-extension/**/*
+  - scripts/setup-models.mjs
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - package.json
+extraMetadata:
+  main: electron/main.mjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Almighty-Lite-Setup-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: 拾光工作台
+mac:
+  category: public.app-category.productivity
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  artifactName: Almighty-Lite-${version}-${arch}.${ext}
+linux:
+  target:
+    - dir
+  artifactName: Almighty-Lite-${version}-${arch}.${ext}
